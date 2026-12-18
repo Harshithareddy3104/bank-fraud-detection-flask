@@ -70,7 +70,7 @@ def split():
         save("train.pkl", (Xtr, Xte, ytr, yte, list(X.columns), enc.classes_.tolist()))
         import json
         info = {"train_rows":len(Xtr),"test_rows":len(Xte),"features":len(X.columns),"target":str(df.columns[-1])}
-        (sid()/"split.json").write_text(json.dumps(info))
+        save("split.json", info)
         return home("Dataset split successfully.", split_info=info)
     except Exception as e: return home(f"Could not split dataset: {e}")
 
