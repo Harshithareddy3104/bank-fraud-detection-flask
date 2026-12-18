@@ -1,94 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
-    <title>Flask Project</title>
-    <style>
-        body {
-            background: linear-gradient(45deg, #FF6F61, #FFB6C1);
-            font-family: Arial, sans-serif;
-            color: white;
-        }
-        .container {
-            background: rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            border-radius: 10px;
-        }
-        h1 {
-            color: #FFD700;
-            text-align: center;
-        }
-        button {
-            margin: 10px;
-        }
-        label {
-            color: #FFD700;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="container">
-        <h1>Fraud Detection in Banking Data by Machine Learning Techniques</h1>
-
-        <!-- Form to upload CSV file -->
-        <form action="/upload" method="post" enctype="multipart/form-data">
-            <label for="file">Upload CSV file:</label>
-            <input type="file" name="file" accept=".csv" required>
-            <button type="submit" class="btn btn-primary">Upload</button>
-        </form>
-
-        <!-- Split Dataset button -->
-        <form action="/split" method="post">
-            <button type="submit" class="btn btn-primary">Split Dataset</button>
-        </form>
-
-        <!-- Display shapes of training and testing data -->
-        {% if X_train_shape %}
-        <p>X_train Shape: {{ X_train_shape }}</p>
-        <p>X_test Shape: {{ X_test_shape }}</p>
-        <p>y_train Shape: {{ y_train_shape }}</p>
-        <p>y_test Shape: {{ y_test_shape }}</p>
-        {% endif %}
-
-        <!-- Run CatBoost button -->
-        <form action="/run_catboost" method="post">
-            <button type="submit" class="btn btn-warning">Run CatBoost</button>
-        </form>
-
-        <!-- Run XGBoost button -->
-        <form action="/run_xgboost" method="post">
-            <button type="submit" class="btn btn-info">Run XGBoost</button>
-        </form>
-
-        <!-- Run LightGBM button -->
-        <form action="/run_lightgbm" method="post">
-            <button type="submit" class="btn btn-secondary">Run LightGBM</button>
-        </form>
-
-        <!-- Form to predict with LightGBM -->
-        <form action="/predict_lightgbm_model" method="post" enctype="multipart/form-data">
-            <label for="new_data_file">Upload New CSV file for Prediction:</label>
-            <input type="file" name="new_data_file" accept=".csv" required>
-            <button type="submit" class="btn btn-success">Predict with LightGBM</button>
-        </form>
-
-        <!-- Display predicted rows -->
-        {% if predicted_rows %}
-        <h3>Predicted Values:</h3>
-        {{ predicted_rows | safe }}
-        {% endif %}
-
-        <!-- Display top 5 rows of uploaded dataset -->
-        {% if top_rows %}
-        <h3>Top 5 Rows:</h3>
-        {{ top_rows | safe }}
-        {% endif %}
-    </div>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FraudGuard · Banking Intelligence</title>
+<style>
+:root{--bg:#080f1e;--panel:#111c30;--panel2:#16243b;--line:#263650;--muted:#9aabc3;--text:#edf4ff;--blue:#65a7ff;--cyan:#58dfd0;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17345b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+.shell{max-width:1240px;margin:auto;padding:30px 24px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:20px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4d9cff,#54e0d0);color:#071323;font-weight:900}.status{color:var(--cyan);font-size:13px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0 12px;letter-spacing:-1.5px}.intro{color:var(--muted);max-width:680px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.panel{background:linear-gradient(145deg,rgba(22,36,59,.96),rgba(14,25,43,.96));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0002}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.panel h2{font-size:17px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:15px;border-radius:13px;background:#0b1729;border:1px solid #22334d}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;background:linear-gradient(100deg,#4e9bff,#58d7d0);color:#071323;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#243650;color:var(--text);border:1px solid #344966}button:hover,.btn:hover{filter:brightness(1.12)}input[type=file]{display:block;width:100%;padding:13px;border:1px dashed #49617f;border-radius:11px;background:#0b1729;color:var(--muted);margin:12px 0}.notice{margin:0 0 20px;padding:13px 16px;border-radius:12px;background:#143b42;border:1px solid #246a70;color:#b9fff2}.model-list{display:grid;gap:10px}.model{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border-radius:12px;background:#0b1729;border:1px solid #22334d}.model span{font-weight:650}.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}.metric{background:#0b1729;border:1px solid #263650;padding:13px;border-radius:12px}.metric b{display:block;font-size:22px}.metric small{color:var(--muted)}.table-wrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid #263650;text-align:left;white-space:nowrap}th{color:#8fc5ff;background:#0b1729}td{color:#dce8f8}.foot{color:#70839e;text-align:center;margin-top:28px;font-size:12px}
+@media(max-width:800px){.span8,.span4{grid-column:span 12}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}}
+</style></head><body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">FG</div> FraudGuard <span style="color:#7187a5;font-weight:500">/ Intelligence</span></div><div class="status">● System interface ready</div></header>
+<div class="eyebrow">Machine learning workspace</div><h1>Banking fraud<br> detection, made clearer.</h1><p class="intro">Prepare transaction data, train classification models, compare honest evaluation metrics and score new transaction files from one workspace.</p>
+{% if message %}<div class="notice">{{ message }}</div>{% endif %}
+<section class="grid">
+<div class="panel span8"><h2>01 · Dataset workspace</h2><p class="sub">Upload a labelled CSV. The final column is treated as the target label.</p>
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data"><input type="file" name="file" accept=".csv,text/csv" required><button type="submit">Upload dataset</button></form>
+{% if dataset_info %}<div class="stats" style="margin-top:16px"><div class="stat"><strong>{{ dataset_info.rows }}</strong><span>Rows loaded</span></div><div class="stat"><strong>{{ dataset_info.columns }}</strong><span>Columns</span></div><div class="stat"><strong style="font-size:17px">{{ dataset_info.target }}</strong><span>Target column</span></div></div>{% endif %}
+{% if preview %}<div class="table-wrap">{{ preview|safe }}</div>{% endif %}
+<form action="{{ url_for('split') }}" method="post" class="actions"><button type="submit" class="secondary">Split dataset · 80/20</button></form>
+{% if split_info %}<div class="stats" style="margin-top:14px"><div class="stat"><strong>{{ split_info.train_rows }}</strong><span>Training rows</span></div><div class="stat"><strong>{{ split_info.test_rows }}</strong><span>Testing rows</span></div><div class="stat"><strong>{{ split_info.features }}</strong><span>Features</span></div></div>{% endif %}
+</div>
+<div class="panel span4"><h2>02 · Train models</h2><p class="sub">Train each model on the current split. Training may take a little time on the free hosting tier.</p><div class="model-list">
+<form action="{{ url_for('train',model_name='catboost') }}" method="post" class="model"><span>CatBoost</span><button type="submit">Train</button></form>
+<form action="{{ url_for('train',model_name='xgboost') }}" method="post" class="model"><span>XGBoost</span><button type="submit">Train</button></form>
+<form action="{{ url_for('train',model_name='lightgbm') }}" method="post" class="model"><span>LightGBM</span><button type="submit">Train</button></form>
+</div></div>
+{% if results %}<div class="panel span12"><h2>03 · {{ results.model }} evaluation</h2><p class="sub">Scores are calculated directly from the held-out test split; no manual adjustments.</p><div class="metric-grid">
+<div class="metric"><b>{{ results.accuracy }}%</b><small>Accuracy</small></div><div class="metric"><b>{{ results.precision }}%</b><small>Precision</small></div><div class="metric"><b>{{ results.recall }}%</b><small>Recall</small></div><div class="metric"><b>{{ results.f1 }}%</b><small>F1 score</small></div><div class="metric"><b>{{ results.roc_auc if results.roc_auc is not none else 'N/A' }}{% if results.roc_auc is not none %}%{% endif %}</b><small>ROC-AUC</small></div></div>
+<h2 style="margin-top:22px">Confusion matrix</h2><div class="table-wrap"><table><tbody>{% for row in results.confusion %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></div>{% endif %}
+<div class="panel span12"><h2>04 · Score new transactions</h2><p class="sub">Train LightGBM first. Upload a CSV containing the same feature columns used during training.</p>
+<form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data"><input type="file" name="new_data_file" accept=".csv,text/csv" required><div class="actions"><button type="submit">Predict transactions</button>{% if predictions %}<a class="btn secondary" href="{{ url_for('download') }}">Download predictions CSV</a>{% endif %}</div></form>
+{% if predictions %}<div class="table-wrap">{{ predictions|safe }}</div>{% endif %}
+</div></section><footer class="foot">FraudGuard · Model results are decision-support signals, not a substitute for human review.</footer></main></body></html>
