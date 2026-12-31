@@ -1,14 +1,14 @@
 # 🏦 Bank Fraud Detection Using Machine Learning
 
-An interactive **Bank Fraud Detection Web Application** developed using Python, Flask, and Machine Learning. This project analyzes banking transaction data and uses machine learning algorithms to identify potentially fraudulent transactions.
+An interactive **Bank Fraud Detection Web Application** developed using Python, Flask, and Machine Learning. This project analyzes banking transaction data and uses multiple machine learning algorithms to identify potentially fraudulent transactions.
 
-The application provides a web-based interface for fraud prediction and model performance analysis, helping users understand transaction patterns and evaluate different classification models.
+The application provides a web-based interface for fraud prediction, transaction analysis, and model performance evaluation, helping users understand transaction patterns and compare different classification algorithms.
 
 ## 🌐 Live Demo
 
-**Live Application:** https://bank-fraud-detection-flask.onrender.com
+🚀 **Live Application:** [Bank Fraud Detection – Try It Here](https://bank-fraud-detection-flask-1.onrender.com/)
 
-**GitHub Repository:** https://github.com/Harshithareddy3104/bank-fraud-detection-flask
+💻 **GitHub Repository:** [Bank Fraud Detection – Source Code](https://github.com/Harshithareddy3104/bank-fraud-detection-flask)
 
 ## 📌 Project Overview
 
@@ -53,7 +53,7 @@ A gradient boosting framework designed for efficient and faster model training o
 ### 3. XGBoost
 An optimized gradient boosting algorithm widely used for classification and predictive analytics.
 
-These algorithms are used to explore and compare machine learning approaches for identifying fraudulent transactions.
+These algorithms are used to explore and compare different machine learning approaches for identifying potentially fraudulent transactions.
 
 ## 📂 Project Structure
 
@@ -142,14 +142,15 @@ http://127.0.0.1:5100/
 
 The application is deployed using **Render** and connected to the GitHub repository.
 
-- Hosting Platform: Render
-- Framework: Flask
-- Deployment Source: GitHub
-- Python Runtime: Python 3.12
+| Deployment Details | Configuration |
+|---|---|
+| Hosting Platform | Render |
+| Framework | Flask |
+| Deployment Source | GitHub |
+| Python Runtime | Python 3.12 |
+| Live Application | [Open Bank Fraud Detection](https://bank-fraud-detection-flask-1.onrender.com/) |
 
-**Live Application:** https://bank-fraud-detection-flask.onrender.com
-
-Note: The application uses Render's free instance. It may take some time to respond when accessed after a period of inactivity.
+**Note:** The application uses Render's free instance. It may take some time to respond when accessed after a period of inactivity.
 
 ## 🎯 Project Objectives
 
@@ -161,9 +162,9 @@ Note: The application uses Render's free instance. It may take some time to resp
 
 ## 🔮 Future Enhancements
 
-- Improve model accuracy through hyperparameter tuning.
+- Improve model performance through hyperparameter tuning.
 - Add more machine learning algorithms.
-- Enhance interactive data visualization.
+- Enhance interactive data visualizations.
 - Introduce real-time transaction monitoring.
 - Improve the user interface and reporting capabilities.
 
@@ -171,8 +172,8 @@ Note: The application uses Render's free instance. It may take some time to resp
 
 **Harshitha Mittapally**
 
-- GitHub: https://github.com/Harshithareddy3104
-- LinkedIn: https://www.linkedin.com/in/harshitha-mittapally-2bb516325/
+- **GitHub:** [Harshithareddy3104](https://github.com/Harshithareddy3104)
+- **LinkedIn:** [Harshitha Mittapally](https://www.linkedin.com/in/harshitha-mittapally-2bb516325/)
 
 ## 📄 Disclaimer
 
